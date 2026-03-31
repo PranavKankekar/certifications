@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pranav Kankekar — Certifications</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0e0e0e;
+    --paper: #f5f2eb;
+    --cream: #ede9df;
+    --gold: #b8922a;
+    --muted: #7a7468;
+    --rule: #d4cfc4;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 6vw;
+    position: relative;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 10vw, 9rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-name span { color: var(--gold); font-style: italic; }
+  .hero-sub {
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    color: var(--muted);
+    margin-top: 2rem;
+    max-width: 560px;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero-count {
+    position: absolute;
+    right: 6vw;
+    bottom: 4rem;
+    text-align: right;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .hero-count-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1;
+    position: relative;
+  }
+  .hero-count-num::after {
+    content: '13';
+    position: absolute;
+    inset: 0;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 6rem;
+    font-weight: 900;
+  }
+  .hero-count-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.5rem;
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    left: 6vw;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+  .scroll-hint::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+  .filters-wrap {
+    padding: 2rem 6vw;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--rule);
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    z-index: 100;
+  }
+  .funnel-icon { display: flex; align-items: center; margin-right: 0.25rem; opacity: 0.45; }
+  .filter-btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    padding: 6px 16px;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .filter-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .certs-section { padding: 4rem 6vw 6rem; }
+  .section-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+  }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; }
+  .section-count { font-size: 12px; color: var(--muted); letter-spacing: 0.1em; }
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1px;
+    border: 1px solid var(--rule);
+  }
+  .cert-card {
+    background: var(--paper);
+    padding: 2rem;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    position: relative;
+    transition: background 0.25s;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 0.5s forwards;
+  }
+  .cert-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 3px; height: 0;
+    background: var(--gold);
+    transition: height 0.3s ease;
+  }
+  .cert-card:hover { background: var(--cream); }
+  .cert-card:hover::before { height: 100%; }
+  .cert-card:hover .cert-story { max-height: 220px; opacity: 1; margin-top: 0.75rem; }
+  .cert-card.hidden { display: none; }
+  .cert-num { font-family: 'Playfair Display', serif; font-size: 0.75rem; color: var(--rule); margin-bottom: 1.5rem; font-weight: 700; }
+  .cert-category { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; font-weight: 500; }
+  .cert-title { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; line-height: 1.35; color: var(--ink); margin-bottom: 0.5rem; }
+  .cert-issuer { font-size: 13px; color: var(--muted); margin-bottom: 1rem; }
+  .cert-story {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.65;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.3s ease, margin-top 0.3s ease;
+    border-top: 1px solid var(--rule);
+    padding-top: 0.75rem;
+  }
+  .cert-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+  .cert-date { font-size: 11px; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
+  .cert-link {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--gold);
+    padding-bottom: 1px; transition: color 0.2s; font-weight: 500;
+  }
+  .cert-link:hover { color: var(--gold); }
+  .no-cred { font-size: 11px; letter-spacing: 0.1em; color: var(--rule); text-transform: uppercase; }
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 2rem 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <p class="hero-label">Certifications Portfolio</p>
+  <h1 class="hero-name">Pranav<br><span>Kankekar</span></h1>
+  <p class="hero-sub">Learnings driven by curiosity — spanning project management, business analysis, data analytics, marketing fundamentals, and AI-assisted productivity.</p>
+  <div class="hero-count">
+    <div class="hero-count-num"></div>
+    <div class="hero-count-label">Certifications</div>
+  </div>
+  <div class="scroll-hint">Scroll to explore</div>
+</section>
+
+<div class="filters-wrap">
+  <div class="funnel-icon">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M1 2.5A.5.5 0 0 1 1.5 2h13a.5.5 0 0 1 .384.82L10 9.131V13.5a.5.5 0 0 1-.276.447l-3 1.5A.5.5 0 0 1 6 15v-5.869L1.116 3.32A.5.5 0 0 1 1 2.5z" fill="#7a7468"/>
+    </svg>
+  </div>
+  <button class="filter-btn active" onclick="filter('all', this)">All</button>
+  <button class="filter-btn" onclick="filter('pm', this)">Project Management</button>
+  <button class="filter-btn" onclick="filter('product', this)">Product</button>
+  <button class="filter-btn" onclick="filter('ba', this)">Business Analysis</button>
+  <button class="filter-btn" onclick="filter('ai', this)">AI & Tech</button>
+  <button class="filter-btn" onclick="filter('mktg', this)">Marketing</button>
+  <button class="filter-btn" onclick="filter('data', this)">Data</button>
+</div>
+
+<section class="certs-section">
+  <div class="section-meta">
+    <h2 class="section-title">All Certifications</h2>
+    <span class="section-count" id="count-display">13 credentials</span>
+  </div>
+  <div class="certs-grid" id="grid">
+
+    <!-- Mar 2026 -->
+    <div class="cert-card" data-cat="product" style="animation-delay:0.05s">
+      <div class="cert-num">01</div>
+      <div class="cert-category">Product</div>
+      <div class="cert-title">Product Management Professional Certificate</div>
+      <div class="cert-issuer">Aha!</div>
+      <div class="cert-story">A client came to us needing a Spanish version of their existing English product. That project sparked something. I got deeply interested in how products are built, refined, and scaled — understanding user inputs, iterating on feedback, and thinking beyond features to the full user experience. This course formalised that curiosity.</div>
+      <div class="cert-footer">
+        <span class="cert-date">Mar 2026</span>
+        <a class="cert-link" href="https://www.linkedin.com/learning/certificates/4d6dbadb48387fc438409389f7d471b443244be2c6d9aec1b0de2beff0ece924" target="_blank">View →</a>
+      </div>
+    </div>
+
+    <!-- Feb 2026 -->
+    <div class="cert-card" data-cat="pm" style="animation-delay:0.1s">
+      <div class="cert-num">02</div>
+      <div class="cert-category">Project Management</div>
+      <div class="cert-title">Change Management Professional Certificate</div>
+      <div class="cert-issuer">LinkedIn Learning</div>
+      <div class="cert-story">Change mid-project is never welcome — but it's always inevitable. This course gave me a structured way to log, assess, and absorb change without derailing delivery. More importantly, it taught me how to realign a team around a new direction without losing momentum.</div>
+      <div class="cert-footer">
+        <span class="cert-date">Feb 2026</span>
+        <a class="cert-link" href="https://www.linkedin.com/learning/certificates/2c4810e7e18333e76c3eb0a73de780c0b6b4520ff5300631621c6f392d4e9899" target="_blank">View →</a>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="ba" style="animation-delay:0.15s">
+      <div class="cert-num">03</div>
+      <div class="cert-category">Business Analysis</div>
+      <div class="cert-title">Career Essentials in Business Analysis</div>
+      <div class="cert-issuer">Microsoft</div>
+      <div class="cert-story">I wanted to understand where business analysis ends and project management begins. Turns out, they don't — they're deeply intertwined. This course connected the dots between structured thinking and delivery.</div>
+      <div class="cert-footer">
+        <span class="cert-date">Feb 2026</span>
+        <a class="cert-link" href="https://www.linkedin.com/learning/certificates/7a50df42b4f05bd8a76ee1c20d2d5e3252f331fd6cfec4adbc01d0444bad3b70" target="_blank">View →</a>
+      </div>
+    </div>
+
+    <!-- Jan 2026 -->
+    <div class="cert-card" data-cat="pm" style="animation-delay:0.2s">
+      <div class="cert-num">04</div>
+      <div class="cert-category">Project Management</div>
+      <div class="cert-title">Career Essentials in Project Management</div>
+      <div class="cert-issuer">Microsoft</div>
+      <div class="cert-story">I felt lost about where my career was heading. On a whim, I picked this up — and it gave me a 360° view of what project management truly encompasses. That clarity changed everything.</div>
+      <div class="cert-footer">
+        <span class="cert-date">Jan 2026</span>
+        <a class="cert-link" href="https://www.linkedin.com/learning/certificates/8e72e40e2bcc806d3151059891a5484370818cd155cbedae697de032b4c1af2b" target="_blank">View →</a>
+      </div>
+    </div>
+
+    <!-- Dec 2025 -->
+    <div class="cert-card" data-cat="pm" style="animation-delay:0.25s">
+      <div class="cert-num">05</div>
+      <div class="cert-category">Project Management</div>
+      <div class="cert-title">Project Management for Supply Chain</div>
+      <div class="cert-issuer">CSCMP</div>
+      <div class="cert-story">I was curious — would my project management experience translate to a completely different industry? Working with clients across domains gave me the context to find out. Turns out, project management is universal. The principles don't change — only the domain does.</div>
+      <div class="cert-footer">
+        <span class="cert-date">Dec 2025</span>
+        <a class="cert-link" href="https://www.linkedin.com/learning/certificates/8f4ed7dbfd023a895956d6a98547ea3a611f75107123f6ea006f95b781ec7e09" target="_blank">View →</a>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="ba" style="animation-delay:0.3s">
+      <div class="cert-num">06</div>
+      <div class="cert-category">Business Analysis</div>
+      <div class="cert-title">Customer Relationship Management Professional</div>
+      <div class="cert-issuer">CSCMP</div>
+      <div class="cert-story">Managing multiple clients while juggling delivery pressures made me ask — what does it actually mean to serve a client well? This course reframed it for me: don't be a vendor, be a partner. Understand their priorities as if they were your own. I carried that mindset into how I manage my team too — and the results surprised me.</div>
+      <div class="cert-footer">
+        <span class="cert-date">Dec 2025</span>
+        <a class="cert-link" href="https://www.linkedin.com/learning/certificates/faa8a9cee9be51c29f37a7a9af5da130efee1ae11079306f4510fd33518b8b09" target="_blank">View →</a>
+      </div>
+    </div>
+
+    <!-- Nov 2025 -->
+    <div class="cert-card" data-cat="pm" style="animation-delay:0.35s">
+      <div class="cert-num">07</div>
+      <div class="cert-category">Project Management</div>
+      <div class="cert-title">Scrum: Advanced</div>
+      <div class="cert-issuer">Project Management Institute</div>
+      <div class="cert-story">The team was connected but somehow misaligned. Scrum gave me the structure to fix that — turning chaos into cadence. From backlog grooming to sprint retrospectives, I learned that consistent engagement and clear milestones are what keep a team moving as one.</div>
+      <div class="cert-footer">
+        <span class="cert-date">Nov 2025</span>
+        <a class="cert-link" href="https://www.linkedin.com/learning/certificates/dc4fea5e73750840579b60bcdac2d4ef25acbf817ae4af153ed7e56144c12bef" target="_blank">View →</a>
+      </div>
+    </div>
+
+    <div class="cert-card" data-cat="ai" style="animation-delay:0.4s">
+      <div class="cert-num">08</div>
+      <div class="cert-category">AI & Tech</div>
+      <div class="cert-title">AI in Project Management</div>
+      <div class="cert-issuer">LinkedIn Learning</div>
+      <div class="cert-story">Everyone was talking about AI. I wanted to separate the buzz from the reality. This course showed me where AI genuinely adds value in project workflows — from automation to QA — and reinforced something I already believed: the real work is always in defining the right logic.</div>
+      <div class="cert-footer">
+        <span class="cert-date">Nov 2025</span>
+        <a class="cert-link" href="https://www.linkedin.com/learning/certificates/21c4cf6e6ac35da5a119596f0f9c365d3c360065e829877f6bab667cbb9d98d7" target="_blank">View →</a>
+      </div>
+    </div>
+
+    <!-- Oct 2025 -->
+    <div class="cert-card" data-cat="pm" style="animation-delay:0.45s">
+      <div class="cert-num">09</div>
+      <div class="cert-category">Project Management</div>
+      <div class="cert-title">Agile Project Management Professional Certificate</div>
+      <div class="cert-issuer">Atlassian</div>
+      <div class="cert-story">Tight timelines, shifting requirements, and a team that needed direction. I needed a framework that could absorb change without losing momentum. Agile taught me to deliver early, deliver often — and let client feedback steer the ship.</div>
+      <div class="cert-footer">
+        <span class="cert-date">Oct 2025</span>
+        <a class="cert-link" href="https://www.linkedin.com/learning/certificates/93bdd9037dce710edde1e30deb8df085f684e845bd2bb71a769404890c69fff3" target="_blank">View →</a>
+      </div>
+    </div>
+
+    <!-- Nov 2023 -->
+    <div class="cert-card" data-cat="ai" style="animation-delay:0.5s">
+      <div class="cert-num">10</div>
+      <div class="cert-category">AI & Tech</div>
+      <div class="cert-title">The Complete Python Bootcamp</div>
+      <div class="cert-issuer">Udemy</div>
+      <div class="cert-story">Code always felt like a language aliens invented. During my masters, I decided to stop being intimidated and start getting fluent. I didn't want to become a developer — I wanted to understand the logic behind getting things done faster and smarter.</div>
+      <div class="cert-footer">
+        <span class="cert-date">Nov 2023</span>
+        <a class="cert-link" href="https://www.udemy.com/certificate/UC-e202486e-ec7e-45a0-930e-fddf0b5d5ec5/" target="_blank">View →</a>
+      </div>
+    </div>
+
+    <!-- May 2023 -->
+    <div class="cert-card" data-cat="mktg" style="animation-delay:0.55s">
+      <div class="cert-num">11</div>
+      <div class="cert-category">Marketing</div>
+      <div class="cert-title">Best of Copywriting & SEO: Content + ChatGPT</div>
+      <div class="cert-issuer">Udemy</div>
+      <div class="cert-story">Words speak. Phrases stick. Attention is earned, not given. Working in digital marketing made me curious about what makes content cut through the noise. This course unpacked the craft of concise, targeted writing — and introduced me to ChatGPT as a creative force multiplier.</div>
+      <div class="cert-footer">
+        <span class="cert-date">May 2023</span>
+        <a class="cert-link" href="https://www.udemy.com/certificate/UC-003a2d6d-084e-44be-8cc4-b30f673dc406/" target="_blank">View →</a>
+      </div>
+    </div>
+
+    <!-- Sep 2022 -->
+    <div class="cert-card" data-cat="data" style="animation-delay:0.6s">
+      <div class="cert-num">12</div>
+      <div class="cert-category">Data</div>
+      <div class="cert-title">Advanced Excel & Financial Calculations</div>
+      <div class="cert-issuer">Elearnmarkets</div>
+      <div class="cert-story">The one tool that never gets old. Started as a mandatory checkbox — ended as a revelation. Discovering the true depth of Excel changed how I think about data and problem-solving entirely.</div>
+      <div class="cert-footer">
+        <span class="cert-date">Sep 2022</span>
+        <a class="cert-link" href="https://www.elearnmarkets.com/share/ELM-165043/1" target="_blank">View →</a>
+      </div>
+    </div>
+
+    <!-- Nov 2021 -->
+    <div class="cert-card" data-cat="mktg" style="animation-delay:0.65s">
+      <div class="cert-num">13</div>
+      <div class="cert-category">Marketing</div>
+      <div class="cert-title">Fundamentals of Digital Marketing</div>
+      <div class="cert-issuer">Google</div>
+      <div class="cert-story">Scrolling through social media, I always wondered — how do creators and businesses actually make money here? This course helped me decode the digital ecosystem and understand how marketing, visibility, and revenue connect. Every business needs a digital presence, and I wanted to understand why.</div>
+      <div class="cert-footer">
+        <span class="cert-date">Nov 2021</span>
+        <span class="no-cred">ID: 3HN MAQ 8T7</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Pranav Kankekar</div>
+  <div class="footer-links">
+    <a href="mailto:pkankekar@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/pranav-kankekar" target="_blank">LinkedIn</a>
+    <a href="tel:+919892395141">+91 98923 95141</a>
+  </div>
+</footer>
+
+<script>
+  const titles = {
+    all: 'All Certifications', pm: 'Project Management',
+    product: 'Product', ba: 'Business Analysis',
+    ai: 'AI & Tech', mktg: 'Marketing', data: 'Data'
+  };
+  function filter(cat, el) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    const cards = document.querySelectorAll('.cert-card');
+    let visible = 0;
+    cards.forEach(c => {
+      const show = cat === 'all' || c.dataset.cat === cat;
+      c.classList.toggle('hidden', !show);
+      if (show) {
+        visible++;
+        c.style.animation = 'none';
+        void c.offsetWidth;
+        c.style.animation = '';
+        c.style.animationDelay = (visible * 0.05) + 's';
+      }
+    });
+    const label = cat === 'all' ? '13 credentials' : visible + ' credential' + (visible !== 1 ? 's' : '');
+    document.getElementById('count-display').textContent = label;
+    document.querySelector('.section-title').textContent = titles[cat];
+  }
+</script>
+</body>
+</html>
